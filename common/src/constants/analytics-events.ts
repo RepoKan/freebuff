@@ -394,7 +394,8 @@ export enum AnalyticsEvent {
   // `outcome`: succeeded | failed; `reason` (failed only): rate_limited | unavailable |
   // transcribe_failed | bad_recording | cancelled | error; `duration_bucket`: the recording,
   // lt_5s | 5_15s | 15_30s | 30_60s | gte_60s | unknown; `latency_bucket`: lt_1s | 1_3s |
-  // 3_10s | gte_10s; `surface`: web | desktop | unknown. GPC/DNT: Axiom only, no user.
+  // 3_10s | gte_10s; `surface`: web | desktop | unknown; `provider` (once transcription
+  // starts): openai | cf_whisper, the one answering or last asked. GPC/DNT: Axiom only, no user.
   FREEBUFF_DICTATION_OUTCOME = 'freebuff.dictation.outcome',
   // The bell acted on (notifications/notification-analytics.ts), never per delivery.
   // `action`: opened | tapped | cleared; `unread`: the unread count, capped at 10;
@@ -403,7 +404,7 @@ export enum AnalyticsEvent {
   // An XP level claimed (fn-registry/entries/xp-rewards.ts), server-side, once per
   // claim created. `tier`: full | limited; `reward_key`: the XP_LEVELS key.
   FREEBUFF_XP_CLAIMED = 'freebuff.xp.claimed',
-  // A one-time quest's button on the Rewards page. `quest`: discord | site | github;
+  // A one-time quest's button on the Rewards page. `quest`: discord | site | github | work_email;
   // `surface`: web | desktop.
   FREEBUFF_XP_QUEST_OPENED = 'freebuff.xp.quest_opened',
   // A ban appeal decided (packages/internal/src/ban-appeal.ts), Axiom only: no user
